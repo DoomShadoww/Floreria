@@ -1,0 +1,1960 @@
+<!DOCTYPE html>
+<html lang="es-MX" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Florería Jardín Botánico | Diseño Floral en Aguascalientes</title>
+  <meta name="description" content="Arreglos florales personalizados, flores frescas disponibles hoy y entregas a domicilio en Aguascalientes." />
+
+  <!-- Tipografías Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* ========================================================================
+       1. RESET GLOBAL ESTRICTO PARA IPHONE SAFARI (375px - 430px)
+       ======================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --color-primario: #2F5D50;
+      --color-primario-hover: #24483E;
+      --color-acento: #B84A62;
+      --color-acento-hover: #9B3B50;
+      --bg-crema: #FAF8F5;
+      --surface-card: #FFFFFF;
+      --text-principal: #1B221F;
+    }
+
+    html.dark {
+      --bg-crema: #101513;
+      --surface-card: #18201D;
+      --text-principal: #F3F6F4;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+      -webkit-text-size-adjust: 100%;
+      background-color: var(--bg-crema);
+      color: var(--text-principal);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    header, main, section, footer, nav, article, div, form, table {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    img, iframe {
+      max-width: 100%;
+    }
+
+    /* Evita zoom automático en iOS Safari al tocar inputs o selects */
+    input, select, textarea {
+      font-size: 16px !important;
+      max-width: 100%;
+    }
+
+    .font-editorial {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .surface-card {
+      background-color: var(--surface-card);
+    }
+
+    .btn-primario {
+      background-color: var(--color-primario);
+      color: #FFFFFF;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+    .btn-primario:hover {
+      background-color: var(--color-primario-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-acento {
+      background-color: var(--color-acento);
+      color: #FFFFFF;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+    .btn-acento:hover {
+      background-color: var(--color-acento-hover);
+      transform: translateY(-1px);
+    }
+
+    /* ========================================================================
+       2. BOTONES DE WHATSAPP (FLOTANTE Y DE ACCIÓN / COTIZADOR)
+       ======================================================================== */
+    .whatsapp-float {
+      position: fixed;
+      right: 18px;
+      bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+      z-index: 900;
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      margin: 0;
+      border: none;
+      text-decoration: none;
+      background: #25D366;
+      color: #FFFFFF;
+      box-shadow: 0 10px 26px rgba(37, 211, 102, 0.44), 0 3px 8px rgba(0, 0, 0, 0.16);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+    .whatsapp-float:hover {
+      transform: scale(1.06);
+      box-shadow: 0 14px 32px rgba(37, 211, 102, 0.54), 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+    .whatsapp-float:active {
+      transform: scale(0.96);
+    }
+
+    body.modal-open .whatsapp-float {
+      opacity: 0;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      min-height: 52px;
+      padding: 13px 20px;
+      border-radius: 14px;
+      background: #25D366;
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 15px;
+      line-height: 1.2;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 8px 20px rgba(37, 211, 102, 0.30);
+      transition: background-color 0.2s ease, transform 0.18s ease;
+    }
+    .btn-whatsapp:hover {
+      background: #1EBE5D;
+      transform: translateY(-1px);
+    }
+    .btn-whatsapp:active {
+      transform: translateY(0);
+    }
+
+    /* Barra horizontal táctil sin desbordamiento */
+    .h-scroll-bar {
+      display: flex;
+      overflow-x: auto;
+      gap: 8px;
+      padding-bottom: 4px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .h-scroll-bar::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+</head>
+
+<body class="antialiased transition-colors duration-300">
+
+  <!-- ========================================================================
+       1. HEADER RESPONSIVO CON BADGE EN VIVO, NAVEGACIÓN Y CANDADO ADMIN
+       ======================================================================== -->
+  <header class="sticky top-0 z-40 w-full bg-[#FAF8F5]/95 dark:bg-[#101513]/95 backdrop-blur-md border-b border-stone-200/80 dark:border-stone-800"
+          style="padding-top: env(safe-area-inset-top, 0px);">
+    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 h-16 flex items-center justify-between gap-2">
+      
+      <!-- Identidad de la Florería -->
+      <a href="#inicio" class="flex items-center gap-2.5 min-w-0 flex-1 pr-1">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 text-white shadow-xs"
+             style="background-color: var(--color-primario);">
+          <svg width="22" height="22" viewBox="0 0 32 32" fill="none" style="width: 22px; height: 22px; display: block; flex-shrink: 0;">
+            <path d="M16 4C18.5 8.5 18.5 13 16 17C13.5 13 13.5 8.5 16 4Z" fill="currentColor"/>
+            <path d="M16 17C20.5 14.5 25 14.5 29 17C25 19.5 20.5 19.5 16 17Z" fill="currentColor" fill-opacity="0.85"/>
+            <path d="M16 17C11.5 14.5 7 14.5 3 17C7 19.5 11.5 19.5 16 17Z" fill="currentColor" fill-opacity="0.85"/>
+            <path d="M16 17C19.2 20.5 20.5 24.5 19 28C16.5 25.5 15.5 21.5 16 17Z" fill="currentColor" fill-opacity="0.72"/>
+            <path d="M16 17C12.8 20.5 11.5 24.5 13 28C15.5 25.5 16.5 21.5 16 17Z" fill="currentColor" fill-opacity="0.72"/>
+            <circle cx="16" cy="17" r="2.5" fill="#F4C2CE"/>
+          </svg>
+        </div>
+
+        <div class="min-w-0 flex-1">
+          <span class="js-nombre-floreria block font-editorial font-bold text-base sm:text-xl leading-tight truncate">
+            Florería Jardín Botánico
+          </span>
+          <span class="js-ciudad-floreria block text-[11px] font-bold uppercase tracking-wider truncate"
+                style="color: var(--color-acento);">
+            Aguascalientes, Ags.
+          </span>
+        </div>
+      </a>
+
+      <!-- Navegación Desktop -->
+      <nav class="hidden lg:flex items-center gap-5 text-xs font-extrabold uppercase tracking-wider text-stone-600 dark:text-stone-300 shrink-0">
+        <a href="#flores" class="hover:opacity-75 transition">Flores Hoy</a>
+        <a href="#estilos" class="hover:opacity-75 transition">Estilos de Ramos</a>
+        <a href="#cotizador" class="hover:opacity-75 transition">Cotizador</a>
+        <a href="#galeria" class="hover:opacity-75 transition">Galería</a>
+        <a href="#resenas" class="hover:opacity-75 transition">Reseñas</a>
+        <a href="#ubicacion" class="hover:opacity-75 transition">Horarios</a>
+      </nav>
+
+      <!-- Controles Derecha -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <!-- Badge Dinámico Abierto / Cerrado -->
+        <span id="header-live-badge"
+              class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-bold bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25">
+          <span id="header-live-dot" class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
+          <span id="header-live-text" class="whitespace-nowrap">Abierto ahora</span>
+        </span>
+
+        <!-- Modo Oscuro / Claro -->
+        <button type="button" id="theme-toggle-btn" aria-label="Cambiar modo claro u oscuro"
+                class="surface-card w-10 h-10 rounded-xl border border-stone-200 dark:border-stone-700 flex items-center justify-center text-stone-700 dark:text-stone-200 transition">
+          <svg id="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               style="width: 18px; height: 18px; display: block;">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg id="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               style="width: 18px; height: 18px; display: none;">
+            <circle cx="12" cy="12" r="5"/>
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+          </svg>
+        </button>
+
+        <!-- Candado Acceso Administrador (PIN: 1234) -->
+        <button type="button" id="open-admin-btn" aria-label="Panel Administrador" title="Acceso Florista (PIN: 1234)"
+                class="surface-card w-10 h-10 rounded-xl border border-stone-200 dark:border-stone-700 flex items-center justify-center text-stone-700 dark:text-stone-200 hover:border-stone-400 transition">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+               style="width: 17px; height: 17px; display: block;">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Sub-barra de navegación rápida para móvil (100% contenida sin desbordamiento) -->
+    <div class="lg:hidden border-t border-stone-200/70 dark:border-stone-800/80 px-3.5 py-2 bg-[#FAF8F5] dark:bg-[#101513]">
+      <div class="h-scroll-bar text-[11px] font-extrabold uppercase tracking-wider text-stone-600 dark:text-stone-300">
+        <a href="#flores" class="px-3 py-1.5 rounded-lg bg-stone-200/70 dark:bg-stone-800 shrink-0">Flores Hoy</a>
+        <a href="#estilos" class="px-3 py-1.5 rounded-lg bg-stone-200/70 dark:bg-stone-800 shrink-0">Estilos</a>
+        <a href="#cotizador" class="px-3 py-1.5 rounded-lg text-white shrink-0" style="background-color: var(--color-primario);">Cotizador</a>
+        <a href="#galeria" class="px-3 py-1.5 rounded-lg bg-stone-200/70 dark:bg-stone-800 shrink-0">Galería</a>
+        <a href="#resenas" class="px-3 py-1.5 rounded-lg bg-stone-200/70 dark:bg-stone-800 shrink-0">Reseñas</a>
+        <a href="#ubicacion" class="px-3 py-1.5 rounded-lg bg-stone-200/70 dark:bg-stone-800 shrink-0">Ubicación</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="w-full overflow-x-hidden">
+
+    <!-- ======================================================================
+         2. HERO EDITORIAL BOTÁNICO
+         ====================================================================== -->
+    <section id="inicio" class="py-8 sm:py-14">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-12 items-center">
+        
+        <div class="lg:col-span-7 space-y-5">
+          <div id="hero-live-pill"
+               class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#2F5D50]/12 text-[#2F5D50] dark:bg-emerald-500/15 dark:text-emerald-300 border border-[#2F5D50]/25">
+            <span id="hero-live-dot" class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
+            <span id="hero-live-text">Abierto ahora · Entregas hoy en Aguascalientes</span>
+          </div>
+
+          <h1 class="js-eslogan-floreria font-editorial font-bold tracking-tight"
+              style="font-size: clamp(1.95rem, 5.5vw, 3.5rem); line-height: 1.1;">
+            Diseño floral fresco y arreglos personalizados a tu medida
+          </h1>
+
+          <p class="text-sm sm:text-base text-stone-600 dark:text-stone-300 leading-relaxed max-w-2xl">
+            No trabajamos con catálogos rígidos: selecciona las <strong>flores frescas disponibles hoy</strong>, elige el estilo de ramo que más te guste y arma tu cotización personalizada en segundos directo por WhatsApp.
+          </p>
+
+          <!-- Botones de Acción Rápida -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+            <a href="#cotizador"
+               class="btn-primario px-6 py-3.5 rounded-2xl font-bold text-sm text-center shadow-md">
+              Armar Cotización Personalizada
+            </a>
+            <a href="#flores"
+               class="surface-card px-6 py-3.5 rounded-2xl font-bold text-sm text-center border border-stone-300 dark:border-stone-700 hover:border-stone-500 transition">
+              Ver Flores Disponibles Hoy
+            </a>
+          </div>
+        </div>
+
+        <!-- Imagen Hero -->
+        <div class="lg:col-span-5">
+          <div class="relative rounded-3xl overflow-hidden shadow-xl border border-stone-200/80 dark:border-stone-800 bg-stone-200 dark:bg-stone-800"
+               style="aspect-ratio: 4 / 3.4;">
+            <img src="https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=900&q=85"
+                 onerror="this.onerror=null; this.src='https://placehold.co/800x680/2F5D50/ffffff?text=Arreglo+Floral';"
+                 alt="Ramo floral artesanal"
+                 class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent"></div>
+            <div class="absolute bottom-4 left-4 right-4 text-white">
+              <span class="inline-block px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider text-white mb-1.5"
+                    style="background-color: var(--color-acento);">
+                Flores Frescas del Día
+              </span>
+              <p class="font-editorial font-bold text-xl sm:text-2xl leading-tight">
+                Cada arreglo se diseña al momento para ti
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. FLORES DISPONIBLES HOY (#flores) — SIN PRECIOS FIJOS + SELECCIÓN EN VIVO
+         ====================================================================== -->
+    <section id="flores" class="py-10 sm:py-16 border-t border-b border-stone-200/80 dark:border-stone-800 bg-white/60 dark:bg-stone-900/40">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
+        
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div class="space-y-1">
+            <span class="text-xs font-extrabold uppercase tracking-widest" style="color: var(--color-acento);">
+              Inventario Sincronizado en Vivo
+            </span>
+            <h2 class="font-editorial font-bold" style="font-size: clamp(1.65rem, 4vw, 2.4rem);">
+              Flores Disponibles Hoy
+            </h2>
+            <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-300">
+              Selecciona las variedades que te gustaría incluir en tu diseño para añadirlas automáticamente a tu cotización.
+            </p>
+          </div>
+
+          <!-- Buscador + Resumen de Selección -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+            <input type="text" id="flower-search-input" placeholder="Buscar rosa, tulipán, girasol..."
+                   class="surface-card w-full sm:w-64 border border-stone-300 dark:border-stone-700 rounded-2xl px-4 py-2.5 focus:outline-none focus:border-[#2F5D50]" />
+            <a href="#cotizador"
+               class="btn-acento px-4 py-2.5 rounded-2xl font-bold text-xs text-center shrink-0 flex items-center justify-center gap-1.5">
+              <span>Mi selección (<span id="selected-flowers-count">0</span>)</span>
+              <span>→</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Filtros por Categoría / Disponibilidad -->
+        <div class="h-scroll-bar" role="tablist" aria-label="Filtros de flores">
+          <button type="button" data-flower-filter="Todas"
+                  class="js-flower-filter-btn px-4 py-2.5 rounded-xl text-xs font-extrabold shrink-0 text-white"
+                  style="background-color: var(--color-primario);">
+            Todas
+          </button>
+          <button type="button" data-flower-filter="Disponibles"
+                  class="js-flower-filter-btn surface-card px-4 py-2.5 rounded-xl text-xs font-bold shrink-0 border border-stone-200 dark:border-stone-700">
+            Solo Disponibles Hoy
+          </button>
+          <button type="button" data-flower-filter="Rosas"
+                  class="js-flower-filter-btn surface-card px-4 py-2.5 rounded-xl text-xs font-bold shrink-0 border border-stone-200 dark:border-stone-700">
+            Rosas
+          </button>
+          <button type="button" data-flower-filter="Temporada"
+                  class="js-flower-filter-btn surface-card px-4 py-2.5 rounded-xl text-xs font-bold shrink-0 border border-stone-200 dark:border-stone-700">
+            Temporada
+          </button>
+          <button type="button" data-flower-filter="Exóticas"
+                  class="js-flower-filter-btn surface-card px-4 py-2.5 rounded-xl text-xs font-bold shrink-0 border border-stone-200 dark:border-stone-700">
+            Exóticas y Orquídeas
+          </button>
+          <button type="button" data-flower-filter="Follajes"
+                  class="js-flower-filter-btn surface-card px-4 py-2.5 rounded-xl text-xs font-bold shrink-0 border border-stone-200 dark:border-stone-700">
+            Follajes Finos
+          </button>
+        </div>
+
+        <!-- Cuadrícula de Flores (1 col móvil, 2 tablet, 3 desktop) -->
+        <div id="flowers-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Renderizado dinámico -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. ESTILOS DE RAMOS (#estilos) — PRESELECCIÓN EN EL COTIZADOR
+         ====================================================================== -->
+    <section id="estilos" class="py-10 sm:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
+        
+        <div class="space-y-1 max-w-2xl">
+          <span class="text-xs font-extrabold uppercase tracking-widest" style="color: var(--color-primario);">
+            Presentación y Estructura
+          </span>
+          <h2 class="font-editorial font-bold" style="font-size: clamp(1.65rem, 4vw, 2.4rem);">
+            Estilos de Ramos y Arreglos
+          </h2>
+          <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-300">
+            Elige el formato ideal para tu ocasión. Al seleccionarlo, se cargará automáticamente en el cotizador.
+          </p>
+        </div>
+
+        <div id="styles-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Renderizado desde JS -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. COTIZADOR PERSONALIZADO POR WHATSAPP (#cotizador)
+         ====================================================================== -->
+    <section id="cotizador" class="py-10 sm:py-16 border-t border-b border-stone-200/80 dark:border-stone-800 bg-white/60 dark:bg-stone-900/40">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
+        
+        <div class="text-center max-w-2xl mx-auto space-y-1.5">
+          <span class="text-xs font-extrabold uppercase tracking-widest" style="color: var(--color-acento);">
+            Cotización Personalizada al Momento
+          </span>
+          <h2 class="font-editorial font-bold" style="font-size: clamp(1.65rem, 4vw, 2.4rem);">
+            Cotizador de Diseño Floral
+          </h2>
+          <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-300">
+            Personaliza cada detalle y envía tu solicitud formateada directo a nuestro WhatsApp.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          
+          <!-- Formulario (7 columnas) -->
+          <form id="quote-form" class="lg:col-span-7 surface-card border border-stone-200/90 dark:border-stone-800 rounded-3xl p-5 sm:p-7 shadow-lg space-y-4">
+            
+            <!-- Flores seleccionadas desde el catálogo -->
+            <div class="p-3.5 rounded-2xl bg-stone-50 dark:bg-stone-800/80 border border-stone-200/80 dark:border-stone-700 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-extrabold uppercase tracking-wider" style="color: var(--color-primario);">
+                  Flores elegidas (<span id="quote-flowers-count">0</span>):
+                </span>
+                <a href="#flores" class="text-xs font-bold underline" style="color: var(--color-acento);">
+                  + Elegir flores
+                </a>
+              </div>
+              <div id="quote-flowers-chips" class="flex flex-wrap gap-1.5">
+                <span class="text-xs text-stone-500">Aún no marcas flores (puedes seleccionarlas arriba o dejarlo a sugerencia del florista).</span>
+              </div>
+            </div>
+
+            <!-- Referencia de Galería (si viene de "Cotizar diseño similar") -->
+            <div id="quote-ref-banner" class="hidden p-3 rounded-2xl bg-rose-500/10 border border-rose-500/25 flex items-center justify-between gap-2">
+              <span id="quote-ref-text" class="text-xs font-bold text-rose-800 dark:text-rose-200 truncate"></span>
+              <button type="button" id="clear-quote-ref-btn" class="text-xs font-extrabold text-rose-600 shrink-0">Quitar</button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="q-estilo" class="block text-xs font-extrabold uppercase tracking-wider text-stone-500 mb-1">
+                  Estilo de Ramo
+                </label>
+                <select id="q-estilo" class="w-full bg-stone-50 dark:bg-stone-800 border border-stone-300 dark:border-stone-700 rounded-xl px-3.5 py-3">
+                  <option value="Ramo Buchón / Luxury">Ramo Buchón / Luxury</option>
+                  <option value="Ramo Clásico Redondo" selected>Ramo Clásico Redondo</option>
+                  <option value="Caja Floral / Sombrerera">Caja Floral / Sombrerera</option>
+                  <option value="Arreglo en Florero">Arreglo en Florero</option>
+                  <option value="Canasta / Eventos">Canasta / Eventos</option>
+                  <option value="Coronas y Condolencias">Coronas y Condolencias</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="q-ocasion" class="block text-xs font-extrabold uppercase tracking-wider text-stone-500 mb-1">
+                  Ocasión
+                </label>
+                <select id="q-ocasion" class="w-full bg-stone-50 dark:bg-stone-800 border border-stone-300 dark:border-stone-700 rounded-xl px-3.5 py-3">
+                  <option value="Aniversario / Romance">Aniversario / Romance</option>
+                  <option value="Cumpleaños">Cumpleaños</option>
+                  <option value="Declaración / Pedida">Declaración / Pedida</option>
+                  <option value="Agradecimiento / Graduación">Agradecimiento / Graduación</option>
+                  <option value="Condolencias / Memorial">Condolencias / Memorial</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="q-presupuesto" class="block text-xs font-extrabold uppercase tracking-wider text-stone-500 mb-1">
+                  Tamaño / Presupuesto Aproximado
+                </label>
+                <select id="q-presupuesto" class="w-full bg-stone-50 dark:bg-stone-800 border border-stone-300 dark:border-stone-700 rounded-xl px-3.5 py-3">
+                  <option value="Detalle Sencillo ($450 - $750 MXN)">Detalle Sencillo ($450 - $750 MXN)</option>
+                  <option value="Mediano Especial ($800 - $1,300 MXN)" selected>Mediano Especial ($800 - $1,300 MXN)</option>
+                  <option value="Grande / Abundante ($1,400 - $2,200 MXN)">Grande / Abundante ($1,400 - $2,200 MXN)</option>
+                  <option value="Luxury / Buchón (Desde $2,300+ MXN)">Luxury / Buchón (Desde $2,300+ MXN)</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="q-envoltura" class="block text-xs font-extrabold uppercase tracking-wider text-stone-500 mb-1">
+                  Color de Envoltura / Base
+                </label>
+                <select id="q-envoltura" class="w-full bg-stone-50 dark:bg-stone-800 border border-stone-300 dark:border-stone-700 rounded-xl px-3.5 py-3">
+                  <option value="Papel Coreano Blanco / Crema">Papel Coreano Blanco / Crema</option>
+                  <option value="Papel Coreano Negro Elegante">Papel Coreano Negro Elegante</option>
+                  <option value="Papel Rosa Pastel / Nude">Papel Rosa Pastel / Nude</option>
+                  <option value="Papel Kraft Natural">Papel Kraft Natural</option>
+                  <option value="Caja Rígida / Base Cerámica">Caja Rígida / Base Cerámica</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="q-modalidad" class="block text-xs font-extrabold uppercase tracking-wider text-stone-500 mb-1">
+                  Modalidad de Entrega
+                </label>
+                <select id="q-modalidad" class="w-full bg-stone-50 dark:bg-stone-800 border border-stone-300 dark:border-stone-700 rounded-xl px-3.5 py-3">
+                  <option value="Envío a domicilio en Aguascalientes">Envío a domicilio en Aguascalientes</option>
+                  <option value="Recoger en tienda">Recoger en tienda</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="q-fecha" class="block text-xs font-extrabold uppercase tracking-wider text-stone-500 mb-1">
+                  Fecha, Hora y Colonia
+                </label>
+                <input type="text" id="q-fecha" placeholder="Ej. Hoy 5:00 PM en Bosques del Prado"
+                       class="w-full bg-stone-50 dark:bg-stone-800 border border-stone-300 dark:border-stone-700 rounded-xl px-3.5 py-3" />
+              </div>
+            </div>
+
+            <div>
+              <label for="q-tarjeta" class="block text-xs font-extrabold uppercase tracking-wider text-stone-500 mb-1">
+                Mensaje para Tarjeta Dedicatoria (Opcional)
+              </label>
+              <textarea id="q-tarjeta" rows="2" placeholder="Escribe aquí el mensaje que irá impreso en la tarjeta..."
+                        class="w-full bg-stone-50 dark:bg-stone-800 border border-stone-300 dark:border-stone-700 rounded-xl px-3.5 py-3"></textarea>
+            </div>
+
+            <button type="submit" class="btn-whatsapp">
+              <svg width="22" height="22" viewBox="0 0 32 32" fill="#FFFFFF" style="width: 22px; height: 22px; display: block; flex-shrink: 0;">
+                <path d="M16.01 3.2c-7.07 0-12.8 5.73-12.8 12.8 0 2.26.59 4.46 1.71 6.4L3.1 29l6.79-1.78a12.74 12.74 0 0 0 6.12 1.56h.01c7.06 0 12.79-5.73 12.79-12.8 0-3.42-1.33-6.64-3.75-9.05A12.71 12.71 0 0 0 16.01 3.2zm0 23.42h-.01a10.6 10.6 0 0 1-5.4-1.48l-.39-.23-4.03 1.06 1.08-3.93-.25-.4a10.58 10.58 0 0 1-1.62-5.64c0-5.86 4.77-10.62 10.63-10.62 2.84 0 5.5 1.11 7.51 3.11a10.55 10.55 0 0 1 3.11 7.52c0 5.86-4.77 10.61-10.63 10.61zm5.83-7.95c-.32-.16-1.89-.93-2.18-1.04-.29-.11-.51-.16-.72.16-.21.32-.83 1.04-1.01 1.25-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.89-1.78-2.21-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.72-1.73-.99-2.37-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66s1.15 3.09 1.31 3.3c.16.21 2.26 3.45 5.47 4.84.76.33 1.36.53 1.82.67.77.24 1.47.21 2.02.13.62-.09 1.89-.77 2.16-1.52.27-.75.27-1.39.19-1.52-.08-.13-.29-.21-.61-.37z"/>
+              </svg>
+              <span>Enviar Cotización por WhatsApp</span>
+            </button>
+          </form>
+
+          <!-- Vista Previa en Tiempo Real del Mensaje WhatsApp (5 columnas) -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="rounded-3xl overflow-hidden border border-stone-200 dark:border-stone-800 shadow-md">
+              <div class="bg-[#075E54] text-white px-4 py-3 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <p class="js-nombre-floreria text-xs sm:text-sm font-bold truncate">Florería Jardín Botánico</p>
+                  <p class="text-[11px] text-emerald-200">Vista previa de tu mensaje</p>
+                </div>
+                <button type="button" id="copy-quote-btn"
+                        class="px-3 py-1 rounded-lg bg-black/25 hover:bg-black/40 text-xs font-bold text-emerald-100 shrink-0">
+                  Copiar
+                </button>
+              </div>
+
+              <div class="bg-[#EFEAE2] dark:bg-[#0B141A] p-4 min-h-[240px] flex flex-col justify-between">
+                <div class="self-end w-full bg-[#D9FDD3] dark:bg-[#005C4B] text-[#111B21] dark:text-[#E9EDEF] p-3.5 rounded-2xl rounded-tr-none shadow-xs space-y-1.5">
+                  <p id="wa-preview-text" class="text-xs leading-relaxed whitespace-pre-line font-medium">
+                    Hola...
+                  </p>
+                  <p id="wa-preview-time" class="text-[10px] text-right opacity-70">15:30 ✓✓</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. GALERÍA DE TRABAJOS REALIZADOS (#galeria) + LIGHTBOX
+         ====================================================================== -->
+    <section id="galeria" class="py-10 sm:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
+        
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div class="space-y-1">
+            <span class="text-xs font-extrabold uppercase tracking-widest" style="color: var(--color-primario);">
+              Portafolio Real
+            </span>
+            <h2 class="font-editorial font-bold" style="font-size: clamp(1.65rem, 4vw, 2.4rem);">
+              Galería de Trabajos Realizados
+            </h2>
+          </div>
+
+          <!-- Filtros de Galería -->
+          <div class="h-scroll-bar" role="tablist">
+            <button type="button" data-gal-cat="Todos"
+                    class="js-gal-filter-btn px-4 py-2 rounded-xl text-xs font-extrabold shrink-0 text-white"
+                    style="background-color: var(--color-primario);">
+              Todos
+            </button>
+            <button type="button" data-gal-cat="Ramos"
+                    class="js-gal-filter-btn surface-card px-4 py-2 rounded-xl text-xs font-bold shrink-0 border border-stone-200 dark:border-stone-700">
+              Ramos
+            </button>
+            <button type="button" data-gal-cat="Cajas y Bases"
+                    class="js-gal-filter-btn surface-card px-4 py-2 rounded-xl text-xs font-bold shrink-0 border border-stone-200 dark:border-stone-700">
+              Cajas y Bases
+            </button>
+            <button type="button" data-gal-cat="Eventos"
+                    class="js-gal-filter-btn surface-card px-4 py-2 rounded-xl text-xs font-bold shrink-0 border border-stone-200 dark:border-stone-700">
+              Eventos
+            </button>
+          </div>
+        </div>
+
+        <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Renderizado dinámico -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         7. RESEÑAS DE CLIENTES (#resenas) + PUBLICAR RESEÑA EN VIVO
+         ====================================================================== -->
+    <section id="resenas" class="py-10 sm:py-16 border-t border-b border-stone-200/80 dark:border-stone-800 bg-white/60 dark:bg-stone-900/40">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
+        
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <span class="text-xs font-extrabold uppercase tracking-widest" style="color: var(--color-acento);">
+              Experiencias Reales en Aguascalientes
+            </span>
+            <h2 class="font-editorial font-bold" style="font-size: clamp(1.65rem, 4vw, 2.4rem);">
+              Reseñas de Nuestros Clientes
+            </h2>
+          </div>
+
+          <div class="surface-card px-4 py-3 rounded-2xl border border-stone-200 dark:border-stone-700 flex items-center gap-3 self-start">
+            <span class="font-editorial font-bold text-2xl" style="color: var(--color-primario);">5.0</span>
+            <div>
+              <p class="text-amber-500 text-sm leading-none">★★★★★</p>
+              <p class="text-[11px] font-bold text-stone-500 mt-1">Clientes satisfechos</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tarjetas de Testimonios -->
+        <div id="reviews-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- Renderizado dinámico -->
+        </div>
+
+        <!-- Formulario Interactivo para dejar reseña en vivo -->
+        <form id="review-form" class="surface-card border border-stone-200/90 dark:border-stone-800 rounded-3xl p-5 sm:p-6 max-w-3xl mx-auto space-y-4">
+          <h3 class="font-bold text-base">Comparte tu experiencia con nosotros</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <input type="text" id="rev-name" required placeholder="Tu nombre"
+                   class="bg-stone-50 dark:bg-stone-800 border border-stone-300 dark:border-stone-700 rounded-xl px-3.5 py-2.5" />
+            <input type="text" id="rev-occasion" required placeholder="Ocasión (ej. Aniversario)"
+                   class="bg-stone-50 dark:bg-stone-800 border border-stone-300 dark:border-stone-700 rounded-xl px-3.5 py-2.5" />
+            <select id="rev-stars" class="bg-stone-50 dark:bg-stone-800 border border-stone-300 dark:border-stone-700 rounded-xl px-3.5 py-2.5">
+              <option value="5">★★★★★ (5 estrellas)</option>
+              <option value="4">★★★★☆ (4 estrellas)</option>
+            </select>
+          </div>
+          <textarea id="rev-comment" rows="2" required placeholder="Cuéntanos qué te pareció la frescura y entrega de tu arreglo..."
+                    class="w-full bg-stone-50 dark:bg-stone-800 border border-stone-300 dark:border-stone-700 rounded-xl px-3.5 py-2.5"></textarea>
+          <button type="submit" class="btn-primario px-6 py-3 rounded-xl font-bold text-xs">
+            Publicar Reseña
+          </button>
+        </form>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         8. UBICACIÓN Y HORARIOS EN TIEMPO REAL (#ubicacion)
+         ====================================================================== -->
+    <section id="ubicacion" class="py-10 sm:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
+        
+        <div class="space-y-1">
+          <span class="text-xs font-extrabold uppercase tracking-widest" style="color: var(--color-primario);">
+            Visítanos o Pide a Domicilio
+          </span>
+          <h2 class="font-editorial font-bold" style="font-size: clamp(1.65rem, 4vw, 2.4rem);">
+            Ubicación y Horarios en Tiempo Real
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          
+          <!-- Tabla Semanal Lunes a Domingo (6 columnas) -->
+          <div class="lg:col-span-6 surface-card border border-stone-200/90 dark:border-stone-800 rounded-3xl p-5 sm:p-6 shadow-xs space-y-4">
+            <div class="flex items-center justify-between gap-2 pb-3 border-b border-stone-200/70 dark:border-stone-800">
+              <h3 class="font-bold text-base">Horario Semanal</h3>
+              <span id="schedule-card-badge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500/12 text-emerald-700 dark:text-emerald-300">
+                Abierto ahora
+              </span>
+            </div>
+
+            <div id="weekly-schedule-list" class="divide-y divide-stone-100 dark:divide-stone-800 text-xs sm:text-sm">
+              <!-- Filas Lunes a Domingo generadas por JS -->
+            </div>
+          </div>
+
+          <!-- Dirección, Contacto y Mapa 100% Responsivo (6 columnas) -->
+          <div class="lg:col-span-6 surface-card border border-stone-200/90 dark:border-stone-800 rounded-3xl overflow-hidden shadow-xs space-y-4">
+            <div class="p-5 sm:p-6 pb-0 space-y-3">
+              <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
+                <strong>Dirección:</strong> <span class="js-direccion-floreria">Av. Universidad 412, Bosques del Prado, Aguascalientes, Ags.</span>
+              </p>
+              <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-300">
+                <strong>Teléfono / WhatsApp:</strong> <span class="js-telefono-floreria">449 000 0000</span>
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                <a id="direct-wa-btn" href="#" target="_blank" rel="noopener" class="btn-whatsapp">
+                  <svg width="20" height="20" viewBox="0 0 32 32" fill="#FFFFFF" style="width: 20px; height: 20px; display: block; flex-shrink: 0;">
+                    <path d="M16.01 3.2c-7.07 0-12.8 5.73-12.8 12.8 0 2.26.59 4.46 1.71 6.4L3.1 29l6.79-1.78a12.74 12.74 0 0 0 6.12 1.56h.01c7.06 0 12.79-5.73 12.79-12.8 0-3.42-1.33-6.64-3.75-9.05A12.71 12.71 0 0 0 16.01 3.2zm0 23.42h-.01a10.6 10.6 0 0 1-5.4-1.48l-.39-.23-4.03 1.06 1.08-3.93-.25-.4a10.58 10.58 0 0 1-1.62-5.64c0-5.86 4.77-10.62 10.63-10.62 2.84 0 5.5 1.11 7.51 3.11a10.55 10.55 0 0 1 3.11 7.52c0 5.86-4.77 10.61-10.63 10.61zm5.83-7.95c-.32-.16-1.89-.93-2.18-1.04-.29-.11-.51-.16-.72.16-.21.32-.83 1.04-1.01 1.25-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.89-1.78-2.21-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.72-1.73-.99-2.37-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66s1.15 3.09 1.31 3.3c.16.21 2.26 3.45 5.47 4.84.76.33 1.36.53 1.82.67.77.24 1.47.21 2.02.13.62-.09 1.89-.77 2.16-1.52.27-.75.27-1.39.19-1.52-.08-.13-.29-.21-.61-.37z"/>
+                  </svg>
+                  <span>WhatsApp Directo</span>
+                </a>
+                <a id="maps-external-link" href="#" target="_blank" rel="noopener"
+                   class="min-h-[52px] px-4 py-3 rounded-2xl border border-stone-300 dark:border-stone-700 font-bold text-sm flex items-center justify-center text-center hover:border-stone-500 transition">
+                  Cómo llegar en Maps
+                </a>
+              </div>
+            </div>
+
+            <iframe id="location-map-iframe"
+                    title="Ubicación en Google Maps"
+                    class="w-full h-56 border-0 block"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    src="">
+            </iframe>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       9. FOOTER COMPLETO CAMALEÓN STUDIO
+       ======================================================================== -->
+  <footer class="bg-[#1B221F] text-stone-300 pt-10 px-4 sm:px-6 border-t border-stone-800"
+          style="padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-5 text-center sm:text-left">
+      <div class="space-y-1">
+        <p class="js-nombre-floreria font-editorial font-bold text-xl text-white">Florería Jardín Botánico</p>
+        <p class="js-direccion-floreria text-xs text-stone-400">Av. Universidad 412, Bosques del Prado, Aguascalientes</p>
+      </div>
+
+      <div class="flex items-center gap-4 text-xs font-bold">
+        <a id="footer-ig-link" href="#" target="_blank" rel="noopener" class="hover:text-white transition">Instagram</a>
+        <a id="footer-fb-link" href="#" target="_blank" rel="noopener" class="hover:text-white transition">Facebook</a>
+        <a href="#cotizador" class="hover:text-white transition">Cotizar</a>
+      </div>
+
+      <div class="text-xs text-stone-400 space-y-1">
+        <p>© 2026 <span class="js-nombre-floreria">Florería Jardín Botánico</span> · <span class="js-telefono-floreria">449 000 0000</span></p>
+        <p class="text-[11px] text-stone-500">Desarrollado por <strong class="text-stone-300">Camaleón Studio</strong></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       10. BOTÓN FLOTANTE DE WHATSAPP (62px x 62px, ÍCONO 34px CENTRADO)
+       ======================================================================== -->
+  <a id="floating-whatsapp-btn"
+     href="#"
+     target="_blank"
+     rel="noopener"
+     aria-label="Contactar por WhatsApp"
+     class="whatsapp-float">
+    <svg width="34" height="34" viewBox="0 0 32 32" fill="#FFFFFF" style="width: 34px; height: 34px; display: block; flex-shrink: 0;">
+      <path d="M16.01 3.2c-7.07 0-12.8 5.73-12.8 12.8 0 2.26.59 4.46 1.71 6.4L3.1 29l6.79-1.78a12.74 12.74 0 0 0 6.12 1.56h.01c7.06 0 12.79-5.73 12.79-12.8 0-3.42-1.33-6.64-3.75-9.05A12.71 12.71 0 0 0 16.01 3.2zm0 23.42h-.01a10.6 10.6 0 0 1-5.4-1.48l-.39-.23-4.03 1.06 1.08-3.93-.25-.4a10.58 10.58 0 0 1-1.62-5.64c0-5.86 4.77-10.62 10.63-10.62 2.84 0 5.5 1.11 7.51 3.11a10.55 10.55 0 0 1 3.11 7.52c0 5.86-4.77 10.61-10.63 10.61zm5.83-7.95c-.32-.16-1.89-.93-2.18-1.04-.29-.11-.51-.16-.72.16-.21.32-.83 1.04-1.01 1.25-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.89-1.78-2.21-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.72-1.73-.99-2.37-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66s1.15 3.09 1.31 3.3c.16.21 2.26 3.45 5.47 4.84.76.33 1.36.53 1.82.67.77.24 1.47.21 2.02.13.62-.09 1.89-.77 2.16-1.52.27-.75.27-1.39.19-1.52-.08-.13-.29-.21-.61-.37z"/>
+    </svg>
+  </a>
+
+  <!-- ========================================================================
+       MODAL LIGHTBOX GALERÍA + BOTÓN "COTIZAR UN DISEÑO SIMILAR"
+       ======================================================================== -->
+  <div id="gallery-lightbox" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="surface-card border border-stone-200 dark:border-stone-700 rounded-3xl w-full max-w-xl overflow-hidden shadow-2xl">
+      <div class="px-5 py-4 border-b border-stone-200 dark:border-stone-800 flex items-center justify-between gap-3">
+        <h3 id="lb-title" class="font-bold text-base truncate"></h3>
+        <button type="button" id="close-lb-btn" class="w-9 h-9 rounded-xl bg-stone-100 dark:bg-stone-800 font-bold">×</button>
+      </div>
+      <div class="bg-stone-950 w-full overflow-hidden" style="aspect-ratio: 4 / 3;">
+        <img id="lb-img" src="" alt="Trabajo floral" class="w-full h-full object-cover" />
+      </div>
+      <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <p id="lb-desc" class="text-xs sm:text-sm text-stone-600 dark:text-stone-300"></p>
+        <button type="button" id="lb-quote-similar-btn" class="btn-primario px-5 py-3 rounded-xl font-bold text-xs shrink-0">
+          Cotizar un diseño similar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL PIN ADMINISTRADOR (PIN: 1234)
+       ======================================================================== -->
+  <div id="pin-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="surface-card border border-stone-200 dark:border-stone-700 rounded-3xl p-6 shadow-2xl space-y-4 w-full max-w-sm">
+      <div class="flex items-center justify-between">
+        <h3 class="font-extrabold text-base">Acceso Florista</h3>
+        <button type="button" id="close-pin-btn" class="w-8 h-8 rounded-xl bg-stone-100 dark:bg-stone-800 font-bold">×</button>
+      </div>
+      <form id="pin-form" class="space-y-3">
+        <div>
+          <label for="pin-input" class="block text-xs font-bold text-stone-500 mb-1">Ingresa el PIN (Demo: 1234)</label>
+          <input type="password" id="pin-input" inputmode="numeric" maxlength="8" placeholder="••••"
+                 class="w-full text-center tracking-[0.35em] font-bold bg-stone-50 dark:bg-stone-800 border border-stone-300 dark:border-stone-700 rounded-xl py-3" />
+          <p id="pin-error" class="hidden text-xs font-bold text-rose-600 mt-1 text-center">PIN incorrecto. Usa 1234.</p>
+        </div>
+        <button type="submit" class="w-full btn-primario py-3 rounded-xl font-extrabold text-sm">Entrar al Panel</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       11. MODAL PANEL DE ADMINISTRACIÓN COMPLETO (4 PESTAÑAS EN VIVO)
+       ======================================================================== -->
+  <div id="admin-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-3">
+    <div class="surface-card border border-stone-200 dark:border-stone-700 rounded-3xl shadow-2xl flex flex-col overflow-hidden w-full max-w-3xl"
+         style="max-height: 90dvh;">
+      
+      <!-- Cabecera Admin -->
+      <div class="px-5 py-4 text-white flex items-center justify-between gap-2 shrink-0"
+           style="background-color: var(--color-primario);">
+        <div class="min-w-0">
+          <span class="text-[10px] uppercase tracking-widest opacity-80 block">Camaleón Studio · Panel en Vivo</span>
+          <h3 class="font-extrabold text-base truncate">Administración de la Florería</h3>
+        </div>
+        <button type="button" id="close-admin-btn" class="px-3.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-extrabold shrink-0">
+          Cerrar
+        </button>
+      </div>
+
+      <!-- 4 Pestañas -->
+      <div class="border-b border-stone-200 dark:border-stone-800 px-4 py-2.5 bg-stone-50 dark:bg-stone-900 shrink-0">
+        <div class="h-scroll-bar text-xs font-extrabold">
+          <button type="button" data-admin-tab="tab-inventario" class="js-admin-tab px-3.5 py-2 rounded-xl text-white shrink-0" style="background-color: var(--color-primario);">
+            1. Inventario de Flores
+          </button>
+          <button type="button" data-admin-tab="tab-horarios" class="js-admin-tab surface-card px-3.5 py-2 rounded-xl border border-stone-200 dark:border-stone-700 shrink-0">
+            2. Horarios y Estado
+          </button>
+          <button type="button" data-admin-tab="tab-galeria" class="js-admin-tab surface-card px-3.5 py-2 rounded-xl border border-stone-200 dark:border-stone-700 shrink-0">
+            3. Galería de Trabajos
+          </button>
+          <button type="button" data-admin-tab="tab-firebase" class="js-admin-tab surface-card px-3.5 py-2 rounded-xl border border-stone-200 dark:border-stone-700 shrink-0">
+            4. Firebase / Sync
+          </button>
+        </div>
+      </div>
+
+      <!-- Contenido Scrollable de Pestañas -->
+      <div class="p-4 sm:p-6 overflow-y-auto flex-1 space-y-6">
+        
+        <!-- PESTAÑA 1: INVENTARIO DE FLORES -->
+        <div id="tab-inventario" class="js-admin-panel space-y-5">
+          <form id="admin-add-flower-form" class="p-4 rounded-2xl bg-stone-50 dark:bg-stone-800/70 border border-stone-200 dark:border-stone-700 space-y-3">
+            <h4 class="font-extrabold text-xs uppercase tracking-wider" style="color: var(--color-acento);">
+              + Agregar Nueva Flor al Catálogo
+            </h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input type="text" id="adm-fl-name" required placeholder="Nombre (ej. Peonía Rosa Importada)"
+                     class="surface-card border border-stone-300 dark:border-stone-700 rounded-xl px-3 py-2.5" />
+              <select id="adm-fl-cat" class="surface-card border border-stone-300 dark:border-stone-700 rounded-xl px-3 py-2.5">
+                <option value="Rosas">Rosas</option>
+                <option value="Temporada">Temporada</option>
+                <option value="Exóticas">Exóticas</option>
+                <option value="Follajes">Follajes</option>
+              </select>
+            </div>
+            <input type="url" id="adm-fl-img" placeholder="URL de fotografía (opcional, usa foto por defecto si se deja vacío)"
+                   class="surface-card w-full border border-stone-300 dark:border-stone-700 rounded-xl px-3 py-2.5" />
+            <input type="text" id="adm-fl-desc" required placeholder="Descripción corta (color, aroma, duración)"
+                   class="surface-card w-full border border-stone-300 dark:border-stone-700 rounded-xl px-3 py-2.5" />
+            <button type="submit" class="w-full btn-primario py-3 rounded-xl font-extrabold text-xs">
+              Publicar Flor Ahora
+            </button>
+          </form>
+
+          <div id="admin-flowers-list" class="space-y-2.5"></div>
+        </div>
+
+        <!-- PESTAÑA 2: HORARIOS Y ESTADO EN VIVO -->
+        <div id="tab-horarios" class="js-admin-panel hidden space-y-5">
+          <div class="p-4 rounded-2xl bg-stone-50 dark:bg-stone-800/70 border border-stone-200 dark:border-stone-700 space-y-4">
+            <h4 class="font-extrabold text-xs uppercase tracking-wider" style="color: var(--color-primario);">
+              Control Manual / Automático en Vivo
+            </h4>
+            <div>
+              <label for="adm-force-status" class="block text-xs font-bold mb-1">Modo del Badge Superior</label>
+              <select id="adm-force-status" class="surface-card w-full border border-stone-300 dark:border-stone-700 rounded-xl px-3 py-2.5">
+                <option value="auto">Automático (según horario del día)</option>
+                <option value="open">Forzar Abierto Ahora</option>
+                <option value="closed">Forzar Cerrado Temporalmente</option>
+              </select>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="adm-whatsapp" class="block text-xs font-bold mb-1">Número WhatsApp (521 + 10 dígitos)</label>
+                <input type="text" id="adm-whatsapp" class="surface-card w-full border border-stone-300 dark:border-stone-700 rounded-xl px-3 py-2.5" />
+              </div>
+              <div>
+                <label for="adm-direccion" class="block text-xs font-bold mb-1">Dirección Física</label>
+                <input type="text" id="adm-direccion" class="surface-card w-full border border-stone-300 dark:border-stone-700 rounded-xl px-3 py-2.5" />
+              </div>
+            </div>
+
+            <div id="admin-days-editor" class="space-y-2 pt-2">
+              <!-- Editor por día de la semana -->
+            </div>
+
+            <button type="button" id="save-schedule-contact-btn" class="w-full btn-primario py-3 rounded-xl font-extrabold text-xs">
+              Guardar Horarios y Datos de Contacto
+            </button>
+          </div>
+        </div>
+
+        <!-- PESTAÑA 3: GALERÍA DE TRABAJOS -->
+        <div id="tab-galeria" class="js-admin-panel hidden space-y-5">
+          <form id="admin-add-gallery-form" class="p-4 rounded-2xl bg-stone-50 dark:bg-stone-800/70 border border-stone-200 dark:border-stone-700 space-y-3">
+            <h4 class="font-extrabold text-xs uppercase tracking-wider" style="color: var(--color-acento);">
+              + Subir Nuevo Trabajo Realizado a la Galería
+            </h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input type="text" id="adm-gal-title" required placeholder="Título del trabajo"
+                     class="surface-card border border-stone-300 dark:border-stone-700 rounded-xl px-3 py-2.5" />
+              <select id="adm-gal-cat" class="surface-card border border-stone-300 dark:border-stone-700 rounded-xl px-3 py-2.5">
+                <option value="Ramos">Ramos</option>
+                <option value="Cajas y Bases">Cajas y Bases</option>
+                <option value="Eventos">Eventos</option>
+              </select>
+            </div>
+            <input type="url" id="adm-gal-img" required placeholder="URL de la foto del trabajo"
+                   class="surface-card w-full border border-stone-300 dark:border-stone-700 rounded-xl px-3 py-2.5" />
+            <input type="text" id="adm-gal-desc" required placeholder="Descripción (flores usadas y estilo)"
+                   class="surface-card w-full border border-stone-300 dark:border-stone-700 rounded-xl px-3 py-2.5" />
+            <button type="submit" class="w-full btn-acento py-3 rounded-xl font-extrabold text-xs">
+              Agregar a Galería
+            </button>
+          </form>
+
+          <div id="admin-gallery-list" class="space-y-2.5"></div>
+        </div>
+
+        <!-- PESTAÑA 4: SINCRONIZACIÓN FIREBASE / EXPORTAR CONFIG -->
+        <div id="tab-firebase" class="js-admin-panel hidden space-y-4">
+          <div class="p-4 rounded-2xl bg-stone-50 dark:bg-stone-800/70 border border-stone-200 dark:border-stone-700 space-y-3">
+            <h4 class="font-extrabold text-xs uppercase tracking-wider" style="color: var(--color-primario);">
+              Sincronización en Nube (Firebase Realtime Database)
+            </h4>
+            <p class="text-xs text-stone-600 dark:text-stone-300 leading-relaxed">
+              Por defecto la plantilla guarda todos los cambios al instante en el navegador (<code>localStorage</code>). Para sincronizar cambios de inventario y horarios entre todos los celulares en tiempo real, pega aquí la URL de tu base de datos de Firebase:
+            </p>
+            <input type="url" id="adm-firebase-url" placeholder="https://tu-proyecto-default-rtdb.firebaseio.com"
+                   class="surface-card w-full border border-stone-300 dark:border-stone-700 rounded-xl px-3 py-2.5" />
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <button type="button" id="save-firebase-btn" class="flex-1 btn-primario py-3 rounded-xl font-extrabold text-xs">
+                Conectar Firebase URL
+              </button>
+              <button type="button" id="reset-all-demo-btn" class="px-4 py-3 rounded-xl bg-rose-500/15 text-rose-600 font-extrabold text-xs">
+                Restablecer Datos Demo
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       TOAST DE CONFIRMACIÓN
+       ======================================================================== -->
+  <div id="toast-box"
+       class="fixed top-20 right-4 z-[60] transform translate-x-[160%] transition-transform duration-300 bg-[#1B221F] text-white border border-stone-700 px-4 py-3 rounded-2xl shadow-2xl text-xs font-bold">
+    <span id="toast-text">Guardado</span>
+  </div>
+
+  <!-- ========================================================================
+       JAVASCRIPT COMPLETO (CONFIG_FLORERIA + TODAS LAS SECCIONES EN VIVO)
+       ======================================================================== -->
+  <script>
+    /**
+     * ========================================================================
+     * CONFIG_FLORERIA — EDITA SOLO ESTE BLOQUE PARA CLONAR A OTRO CLIENTE
+     * ========================================================================
+     */
+    const CONFIG_FLORERIA = {
+      nombre: "Florería Jardín Botánico",
+      eslogan: "Diseño floral fresco y arreglos personalizados a tu medida",
+      ciudad: "Aguascalientes, Ags.",
+      direccion: "Av. Universidad 412, Bosques del Prado, Aguascalientes, Ags.",
+      whatsapp: "5214490000000",
+      telefonoMostrar: "449 000 0000",
+      mapsLink: "https://maps.google.com/?q=Av.+Universidad+412,+Bosques+del+Prado,+Aguascalientes",
+      embedUrl: "https://www.google.com/maps?q=Av.+Universidad+412,+Bosques+del+Prado,+Aguascalientes,+Ags.&output=embed",
+      pinAdmin: "1234",
+      instagram: "https://www.instagram.com",
+      facebook: "https://www.facebook.com",
+      firebaseDbUrl: "", // Opcional: "https://tu-proyecto.firebaseio.com"
+      colorPrimario: "#2F5D50",
+      colorAcento: "#B84A62"
+    };
+
+    const STORAGE_KEY = "camaleon_floreria_integral_v2";
+
+    const DEFAULT_FLOWERS = [
+      {
+        id: "fl-1",
+        name: "Rosa Roja Freedom Premium",
+        category: "Rosas",
+        available: true,
+        desc: "Tallo largo de invernadero, botón grande y pétalos aterciopelados de larga duración.",
+        img: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: "fl-2",
+        name: "Tulipán Holandés Pastel",
+        category: "Temporada",
+        available: true,
+        desc: "Disponibles en tonos rosa, blanco y amarillo suave. Ideales para ramos de autor.",
+        img: "https://images.unsplash.com/photo-1525310072745-f49212b5ac6d?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: "fl-3",
+        name: "Girasol Dorado Fresco",
+        category: "Temporada",
+        available: true,
+        desc: "Flor vibrante y luminosa perfecta para cumpleaños, graduaciones y detalles alegres.",
+        img: "https://images.unsplash.com/photo-1597848212624-a19eb35e2651?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: "fl-4",
+        name: "Rosa Inglesa / Jardín Nude",
+        category: "Rosas",
+        available: true,
+        desc: "Apertura tipo peonía con aroma delicado y tonos románticos.",
+        img: "https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: "fl-5",
+        name: "Orquídea Phalaenopsis Blanca",
+        category: "Exóticas",
+        available: true,
+        desc: "Elegancia minimalista para arreglos de lujo o presentaciones en maceta.",
+        img: "https://images.unsplash.com/photo-1459411552884-841db9b3cc2a?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: "fl-6",
+        name: "Eucalipto Dólar y Follaje Fino",
+        category: "Follajes",
+        available: true,
+        desc: "Complemento aromático fresco que aporta volumen orgánico y textura botánica.",
+        img: "https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=800&q=80"
+      }
+    ];
+
+    const BOUQUET_STYLES = [
+      {
+        name: "Ramo Buchón / Luxury",
+        ideal: "Aniversarios, declaraciones y sorpresas de gran impacto (50 a 100+ tallos).",
+        img: "https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        name: "Ramo Clásico Redondo",
+        ideal: "Cumpleaños, agradecimientos y detalles románticos equilibrados.",
+        img: "https://images.unsplash.com/photo-1563241527-3004b7be0ffd?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        name: "Caja Floral / Sombrerera",
+        ideal: "Regalos ejecutivos y ocasiones especiales; incluye esponja hidratante.",
+        img: "https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        name: "Arreglo en Florero",
+        ideal: "Listo para colocar en sala u oficina sin necesidad de buscar recipiente.",
+        img: "https://images.unsplash.com/photo-1525310072745-f49212b5ac6d?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        name: "Canasta / Eventos",
+        ideal: "Inauguraciones, centros de mesa y celebraciones familiares.",
+        img: "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        name: "Coronas y Condolencias",
+        ideal: "Composiciones solemnes en tonos blancos con banda dedicatoria impresa.",
+        img: "https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=800&q=80"
+      }
+    ];
+
+    const DEFAULT_GALLERY = [
+      {
+        id: "gal-1",
+        title: "Ramo Buchón 100 Rosas Negras",
+        category: "Ramos",
+        desc: "100 rosas rojas importadas con envoltura coreana negra mate y corona.",
+        img: "https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: "gal-2",
+        title: "Sombrerera Romántica Pastel",
+        category: "Cajas y Bases",
+        desc: "Mix de rosas jardín, lisianthus y eucalipto en caja rígida.",
+        img: "https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: "gal-3",
+        title: "Decoración Floral Mesa Principal",
+        category: "Eventos",
+        desc: "Guía floral natural con follajes finos y rosas blancas para evento.",
+        img: "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=800&q=80"
+      }
+    ];
+
+    const DEFAULT_REVIEWS = [
+      {
+        name: "Mariana López",
+        occasion: "Aniversario",
+        stars: 5,
+        comment: "Me encantó poder elegir exactamente qué flores quería para el ramo y ver la cotización al instante por WhatsApp. Llegó puntual en Bosques del Prado."
+      },
+      {
+        name: "Carlos Méndez",
+        occasion: "Cumpleaños",
+        stars: 5,
+        comment: "Las rosas venían súper frescas y el papel coreano se veía de muy buena calidad. Excelente atención desde que mandé el mensaje."
+      },
+      {
+        name: "Fernanda Ruiz",
+        occasion: "Agradecimiento",
+        stars: 5,
+        comment: "Pedí una caja floral personalizada y superó por mucho lo que esperaba. Súper recomendados en Aguascalientes."
+      }
+    ];
+
+    const DEFAULT_SCHEDULE = [
+      { day: "Domingo", open: "10:00", close: "17:00", active: true },
+      { day: "Lunes", open: "09:00", close: "20:00", active: true },
+      { day: "Martes", open: "09:00", close: "20:00", active: true },
+      { day: "Miércoles", open: "09:00", close: "20:00", active: true },
+      { day: "Jueves", open: "09:00", close: "20:00", active: true },
+      { day: "Viernes", open: "09:00", close: "20:30", active: true },
+      { day: "Sábado", open: "09:00", close: "20:30", active: true }
+    ];
+
+    let STATE = {
+      flowers: [...DEFAULT_FLOWERS],
+      gallery: [...DEFAULT_GALLERY],
+      reviews: [...DEFAULT_REVIEWS],
+      schedule: JSON.parse(JSON.stringify(DEFAULT_SCHEDULE)),
+      forceStatus: "auto", // "auto" | "open" | "closed"
+      whatsapp: CONFIG_FLORERIA.whatsapp,
+      direccion: CONFIG_FLORERIA.direccion,
+      firebaseUrl: CONFIG_FLORERIA.firebaseDbUrl,
+      selectedFlowerNames: new Set(),
+      flowerFilter: "Todas",
+      flowerSearch: "",
+      galleryFilter: "Todos",
+      quoteRefDesign: ""
+    };
+
+    const Store = {
+      load() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const data = JSON.parse(raw);
+          if (Array.isArray(data.flowers)) STATE.flowers = data.flowers;
+          if (Array.isArray(data.gallery)) STATE.gallery = data.gallery;
+          if (Array.isArray(data.reviews)) STATE.reviews = data.reviews;
+          if (Array.isArray(data.schedule)) STATE.schedule = data.schedule;
+          if (data.forceStatus) STATE.forceStatus = data.forceStatus;
+          if (data.whatsapp) STATE.whatsapp = data.whatsapp;
+          if (data.direccion) STATE.direccion = data.direccion;
+          if (typeof data.firebaseUrl === "string") STATE.firebaseUrl = data.firebaseUrl;
+        } catch (err) {
+          console.warn("Error cargando localStorage:", err);
+        }
+      },
+      save() {
+        const payload = {
+          flowers: STATE.flowers,
+          gallery: STATE.gallery,
+          reviews: STATE.reviews,
+          schedule: STATE.schedule,
+          forceStatus: STATE.forceStatus,
+          whatsapp: STATE.whatsapp,
+          direccion: STATE.direccion,
+          firebaseUrl: STATE.firebaseUrl
+        };
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        } catch (err) {
+          console.warn("Error guardando localStorage:", err);
+        }
+        if (STATE.firebaseUrl) {
+          fetch(`${STATE.firebaseUrl.replace(/\/$/, "")}/floreria_live.json`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          }).catch(() => {});
+        }
+      }
+    };
+
+    function showToast(msg) {
+      const box = document.getElementById("toast-box");
+      document.getElementById("toast-text").textContent = msg;
+      box.classList.remove("translate-x-[160%]");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => box.classList.add("translate-x-[160%]"), 2600);
+    }
+
+    function copyToClipboard(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("Cotización copiada al portapapeles");
+      } catch (e) {
+        if (navigator.clipboard) navigator.clipboard.writeText(text);
+      }
+      document.body.removeChild(ta);
+    }
+
+    function evaluateOpenStatus() {
+      if (STATE.forceStatus === "open") return { isOpen: true, detail: "Abierto ahora" };
+      if (STATE.forceStatus === "closed") return { isOpen: false, detail: "Cerrado temporalmente" };
+
+      const now = new Date();
+      const dayIdx = now.getDay(); // 0 = Domingo
+      const todayRow = STATE.schedule[dayIdx];
+      if (!todayRow || !todayRow.active) {
+        return { isOpen: false, detail: "Cerrado hoy" };
+      }
+
+      const nowMins = now.getHours() * 60 + now.getMinutes();
+      const [oh, om] = todayRow.open.split(":").map(Number);
+      const [ch, cm] = todayRow.close.split(":").map(Number);
+      const isOpen = nowMins >= (oh * 60 + om) && nowMins < (ch * 60 + cm);
+      return {
+        isOpen,
+        detail: isOpen ? `Abierto hasta ${todayRow.close} hrs` : `Abre a las ${todayRow.open} hrs`
+      };
+    }
+
+    function applyBrandAndStatus() {
+      document.documentElement.style.setProperty("--color-primario", CONFIG_FLORERIA.colorPrimario);
+      document.documentElement.style.setProperty("--color-acento", CONFIG_FLORERIA.colorAcento);
+
+      document.title = `${CONFIG_FLORERIA.nombre} | ${CONFIG_FLORERIA.ciudad}`;
+      document.querySelectorAll(".js-nombre-floreria").forEach(el => el.textContent = CONFIG_FLORERIA.nombre);
+      document.querySelectorAll(".js-eslogan-floreria").forEach(el => el.textContent = CONFIG_FLORERIA.eslogan);
+      document.querySelectorAll(".js-ciudad-floreria").forEach(el => el.textContent = CONFIG_FLORERIA.ciudad);
+      document.querySelectorAll(".js-direccion-floreria").forEach(el => el.textContent = STATE.direccion);
+      document.querySelectorAll(".js-telefono-floreria").forEach(el => el.textContent = CONFIG_FLORERIA.telefonoMostrar);
+
+      document.getElementById("maps-external-link").href = CONFIG_FLORERIA.mapsLink;
+      document.getElementById("location-map-iframe").src = CONFIG_FLORERIA.embedUrl;
+      document.getElementById("footer-ig-link").href = CONFIG_FLORERIA.instagram;
+      document.getElementById("footer-fb-link").href = CONFIG_FLORERIA.facebook;
+
+      const quickWa = `https://wa.me/${STATE.whatsapp}?text=${encodeURIComponent(`Hola ${CONFIG_FLORERIA.nombre}, me gustaría solicitar información sobre sus arreglos florales.`)}`;
+      document.getElementById("floating-whatsapp-btn").href = quickWa;
+      document.getElementById("direct-wa-btn").href = quickWa;
+
+      const status = evaluateOpenStatus();
+      const hBadge = document.getElementById("header-live-badge");
+      const hDot = document.getElementById("header-live-dot");
+      const hText = document.getElementById("header-live-text");
+
+      const heroPill = document.getElementById("hero-live-pill");
+      const heroDot = document.getElementById("hero-live-dot");
+      const heroText = document.getElementById("hero-live-text");
+      const schedBadge = document.getElementById("schedule-card-badge");
+
+      if (status.isOpen) {
+        hBadge.className = "inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-bold bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25";
+        hDot.className = "w-2 h-2 rounded-full bg-emerald-500 shrink-0";
+        hText.textContent = "Abierto ahora";
+
+        heroPill.className = "inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#2F5D50]/12 text-[#2F5D50] dark:bg-emerald-500/15 dark:text-emerald-300 border border-[#2F5D50]/25";
+        heroDot.className = "w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0";
+        heroText.textContent = `${status.detail} · Entregas hoy en ${CONFIG_FLORERIA.ciudad}`;
+
+        schedBadge.className = "px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500/12 text-emerald-700 dark:text-emerald-300";
+        schedBadge.textContent = status.detail;
+      } else {
+        hBadge.className = "inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-bold bg-rose-500/12 text-rose-700 dark:text-rose-300 border border-rose-500/25";
+        hDot.className = "w-2 h-2 rounded-full bg-rose-500 shrink-0";
+        hText.textContent = "Cerrado ahora";
+
+        heroPill.className = "inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-rose-500/12 text-rose-700 dark:text-rose-300 border border-rose-500/25";
+        heroDot.className = "w-2 h-2 rounded-full bg-rose-500 shrink-0";
+        heroText.textContent = `${status.detail} · Agenda tu pedido por WhatsApp`;
+
+        schedBadge.className = "px-3 py-1 rounded-full text-xs font-extrabold bg-rose-500/12 text-rose-700 dark:text-rose-300";
+        schedBadge.textContent = status.detail;
+      }
+    }
+
+    function renderFlowers() {
+      const grid = document.getElementById("flowers-grid");
+      const q = STATE.flowerSearch.toLowerCase().trim();
+
+      const filtered = STATE.flowers.filter(fl => {
+        if (STATE.flowerFilter === "Disponibles" && !fl.available) return false;
+        if (STATE.flowerFilter !== "Todas" && STATE.flowerFilter !== "Disponibles" && fl.category !== STATE.flowerFilter) return false;
+        if (!q) return true;
+        return `${fl.name} ${fl.category} ${fl.desc}`.toLowerCase().includes(q);
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `
+          <div class="col-span-full surface-card border border-stone-200 dark:border-stone-800 rounded-3xl p-8 text-center">
+            <p class="font-bold text-base">No encontramos flores con ese filtro.</p>
+            <p class="text-xs text-stone-500 mt-1">Prueba otra categoría o arma tu pedido directamente en el cotizador.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(fl => {
+        const isSelected = STATE.selectedFlowerNames.has(fl.name);
+        return `
+          <article class="surface-card rounded-3xl overflow-hidden border transition flex flex-col justify-between ${
+            isSelected
+              ? 'border-[#2F5D50] ring-2 ring-[#2F5D50]/25 shadow-md'
+              : 'border-stone-200/90 dark:border-stone-800 shadow-xs'
+          }">
+            <div>
+              <div class="relative w-full overflow-hidden bg-stone-200 dark:bg-stone-800" style="aspect-ratio: 4 / 3;">
+                <img src="${fl.img}" alt="${fl.name}"
+                     onerror="this.onerror=null; this.src='https://placehold.co/600x450/2F5D50/ffffff?text=${encodeURIComponent(fl.name)}';"
+                     class="w-full h-full object-cover ${!fl.available ? 'grayscale opacity-65' : ''}" />
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-black/75 text-white">
+                  ${fl.category}
+                </span>
+                <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[11px] font-extrabold text-white"
+                      style="background-color: ${fl.available ? 'var(--color-primario)' : 'var(--color-acento)'};">
+                  ${fl.available ? 'Disponible hoy' : 'Agotada'}
+                </span>
+              </div>
+
+              <div class="p-4 sm:p-5 space-y-1.5">
+                <h3 class="font-bold text-base sm:text-lg leading-snug">${fl.name}</h3>
+                <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-400 leading-relaxed">
+                  ${fl.desc}
+                </p>
+              </div>
+            </div>
+
+            <div class="px-4 sm:px-5 pb-4 sm:pb-5">
+              ${
+                fl.available
+                  ? `<button type="button" data-flower-name="${fl.name}"
+                             class="js-select-flower w-full min-h-[46px] px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition ${
+                               isSelected
+                                 ? 'btn-primario'
+                                 : 'bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700'
+                             }">
+                       ${isSelected ? '✓ Seleccionada para mi ramo' : '+ Seleccionar para mi ramo'}
+                     </button>`
+                  : `<button type="button" disabled
+                             class="w-full min-h-[46px] px-4 py-2.5 rounded-xl bg-stone-200 dark:bg-stone-800 text-stone-500 font-bold text-xs cursor-not-allowed">
+                       Agotada por hoy
+                     </button>`
+              }
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".js-select-flower").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const name = btn.getAttribute("data-flower-name");
+          if (STATE.selectedFlowerNames.has(name)) {
+            STATE.selectedFlowerNames.delete(name);
+          } else {
+            STATE.selectedFlowerNames.add(name);
+            showToast(`"${name}" agregada a tu cotización`);
+          }
+          renderFlowers();
+          syncSelectedFlowerChips();
+          refreshWhatsAppPreview();
+        });
+      });
+    }
+
+    function syncSelectedFlowerChips() {
+      const list = Array.from(STATE.selectedFlowerNames);
+      document.getElementById("selected-flowers-count").textContent = list.length;
+      document.getElementById("quote-flowers-count").textContent = list.length;
+
+      const box = document.getElementById("quote-flowers-chips");
+      if (!list.length) {
+        box.innerHTML = `<span class="text-xs text-stone-500">Aún no marcas flores (puedes seleccionarlas arriba o dejarlo a sugerencia del florista).</span>`;
+        return;
+      }
+
+      box.innerHTML = list.map(name => `
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold text-white"
+              style="background-color: var(--color-primario);">
+          <span>${name}</span>
+          <button type="button" data-remove-fl="${name}" class="js-remove-fl font-extrabold hover:opacity-75 px-1">×</button>
+        </span>
+      `).join("");
+
+      box.querySelectorAll(".js-remove-fl").forEach(btn => {
+        btn.addEventListener("click", () => {
+          STATE.selectedFlowerNames.delete(btn.getAttribute("data-remove-fl"));
+          renderFlowers();
+          syncSelectedFlowerChips();
+          refreshWhatsAppPreview();
+        });
+      });
+    }
+
+    function renderBouquetStyles() {
+      const grid = document.getElementById("styles-grid");
+      grid.innerHTML = BOUQUET_STYLES.map(st => `
+        <article class="surface-card rounded-3xl overflow-hidden border border-stone-200/90 dark:border-stone-800 shadow-xs flex flex-col justify-between">
+          <div>
+            <div class="w-full overflow-hidden bg-stone-200 dark:bg-stone-800" style="aspect-ratio: 16 / 10;">
+              <img src="${st.img}" alt="${st.name}"
+                   onerror="this.onerror=null; this.src='https://placehold.co/640x400/2F5D50/ffffff?text=${encodeURIComponent(st.name)}';"
+                   class="w-full h-full object-cover" />
+            </div>
+            <div class="p-4 sm:p-5 space-y-1.5">
+              <h3 class="font-bold text-base sm:text-lg">${st.name}</h3>
+              <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-400 leading-relaxed">
+                <strong>Ideal para:</strong> ${st.ideal}
+              </p>
+            </div>
+          </div>
+          <div class="px-4 sm:px-5 pb-4 sm:pb-5">
+            <button type="button" data-style-name="${st.name}"
+                    class="js-choose-style w-full btn-primario min-h-[46px] px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm">
+              Elegir este estilo
+            </button>
+          </div>
+        </article>
+      `).join("");
+
+      grid.querySelectorAll(".js-choose-style").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const styleName = btn.getAttribute("data-style-name");
+          document.getElementById("q-estilo").value = styleName;
+          refreshWhatsAppPreview();
+          document.getElementById("cotizador").scrollIntoView({ behavior: "smooth" });
+          showToast(`Estilo "${styleName}" seleccionado`);
+        });
+      });
+    }
+
+    function buildQuoteWhatsAppMessage() {
+      const estilo = document.getElementById("q-estilo").value;
+      const ocasion = document.getElementById("q-ocasion").value;
+      const presupuesto = document.getElementById("q-presupuesto").value;
+      const envoltura = document.getElementById("q-envoltura").value;
+      const modalidad = document.getElementById("q-modalidad").value;
+      const fecha = document.getElementById("q-fecha").value.trim() || "Por confirmar";
+      const tarjeta = document.getElementById("q-tarjeta").value.trim();
+
+      const flores = Array.from(STATE.selectedFlowerNames);
+
+      let msg = `Hola *${CONFIG_FLORERIA.nombre}*, me gustaría cotizar un arreglo floral personalizado:\n\n`;
+      if (STATE.quoteRefDesign) {
+        msg += `• *Diseño de referencia:* ${STATE.quoteRefDesign}\n`;
+      }
+      msg += `• *Estilo:* ${estilo}\n`;
+      msg += `• *Ocasión:* ${ocasion}\n`;
+      msg += `• *Flores preferidas:* ${flores.length ? flores.join(", ") : "A sugerencia del florista"}\n`;
+      msg += `• *Tamaño / Presupuesto:* ${presupuesto}\n`;
+      msg += `• *Envoltura / Base:* ${envoltura}\n`;
+      msg += `• *Entrega:* ${modalidad}\n`;
+      msg += `• *Fecha y hora:* ${fecha}`;
+      if (tarjeta) {
+        msg += `\n• *Tarjeta dedicatoria:* "${tarjeta}"`;
+      }
+      msg += `\n\n¿Me confirman disponibilidad y cotización?`;
+      return msg;
+    }
+
+    function refreshWhatsAppPreview() {
+      document.getElementById("wa-preview-text").textContent = buildQuoteWhatsAppMessage();
+      const now = new Date();
+      document.getElementById("wa-preview-time").textContent =
+        `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")} ✓✓`;
+    }
+
+    function renderGallery() {
+      const grid = document.getElementById("gallery-grid");
+      const filtered = STATE.gallery.filter(item =>
+        STATE.galleryFilter === "Todos" || item.category === STATE.galleryFilter
+      );
+
+      grid.innerHTML = filtered.map(item => `
+        <button type="button" data-gal-id="${item.id}"
+                class="js-open-lightbox group surface-card rounded-3xl overflow-hidden border border-stone-200/90 dark:border-stone-800 shadow-xs text-left">
+          <div class="relative w-full overflow-hidden bg-stone-200 dark:bg-stone-800" style="aspect-ratio: 4 / 3;">
+            <img src="${item.img}" alt="${item.title}"
+                 onerror="this.onerror=null; this.src='https://placehold.co/600x450/2F5D50/ffffff?text=${encodeURIComponent(item.title)}';"
+                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-black/75 text-white">
+              ${item.category}
+            </span>
+          </div>
+          <div class="p-4 space-y-1">
+            <h3 class="font-bold text-base">${item.title}</h3>
+            <p class="text-xs text-stone-500 dark:text-stone-400 line-clamp-2">${item.desc}</p>
+          </div>
+        </button>
+      `).join("");
+
+      grid.querySelectorAll(".js-open-lightbox").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const item = STATE.gallery.find(g => g.id === btn.getAttribute("data-gal-id"));
+          if (!item) return;
+          document.getElementById("lb-title").textContent = item.title;
+          document.getElementById("lb-img").src = item.img;
+          document.getElementById("lb-desc").textContent = item.desc;
+          document.getElementById("lb-quote-similar-btn").setAttribute("data-ref-title", item.title);
+          openModal(document.getElementById("gallery-lightbox"));
+        });
+      });
+    }
+
+    function renderReviews() {
+      const grid = document.getElementById("reviews-grid");
+      grid.innerHTML = STATE.reviews.map(rev => `
+        <article class="surface-card rounded-3xl p-5 border border-stone-200/90 dark:border-stone-800 shadow-xs space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-amber-500 text-sm">${"★".repeat(rev.stars)}</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300">
+              ${rev.occasion}
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
+            "${rev.comment}"
+          </p>
+          <p class="font-bold text-xs pt-1" style="color: var(--color-primario);">
+            — ${rev.name} · Cliente verificado
+          </p>
+        </article>
+      `).join("");
+    }
+
+    function renderWeeklySchedule() {
+      const list = document.getElementById("weekly-schedule-list");
+      const todayIdx = new Date().getDay();
+      // Orden visual Lunes a Domingo
+      const order = [1, 2, 3, 4, 5, 6, 0];
+
+      list.innerHTML = order.map(idx => {
+        const row = STATE.schedule[idx];
+        const isToday = idx === todayIdx;
+        return `
+          <div class="py-2.5 px-2 rounded-xl flex items-center justify-between gap-2 ${
+            isToday ? 'bg-[#2F5D50]/10 font-extrabold' : ''
+          }">
+            <span class="flex items-center gap-2">
+              <span>${row.day}</span>
+              ${isToday ? '<span class="px-2 py-0.5 rounded-full text-[10px] text-white" style="background-color: var(--color-primario);">Hoy</span>' : ''}
+            </span>
+            <span class="text-stone-600 dark:text-stone-300">
+              ${row.active ? `${row.open} – ${row.close} hrs` : 'Cerrado'}
+            </span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderAdminLists() {
+      // 1. Lista Inventario Flores
+      const flList = document.getElementById("admin-flowers-list");
+      flList.innerHTML = STATE.flowers.map(fl => `
+        <div class="p-3 rounded-2xl bg-stone-50 dark:bg-stone-800/70 border border-stone-200 dark:border-stone-700 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="${fl.img}" alt="${fl.name}" class="w-11 h-11 rounded-xl object-cover shrink-0" />
+            <div class="min-w-0">
+              <p class="font-bold text-xs sm:text-sm truncate">${fl.name}</p>
+              <p class="text-[11px] text-stone-500">${fl.category}</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" data-toggle-fl="${fl.id}"
+                    class="js-adm-toggle-fl px-3 py-1.5 rounded-lg text-xs font-extrabold text-white"
+                    style="background-color: ${fl.available ? 'var(--color-primario)' : 'var(--color-acento)'};">
+              ${fl.available ? 'Disponible' : 'Agotada'}
+            </button>
+            <button type="button" data-del-fl="${fl.id}"
+                    class="js-adm-del-fl px-2.5 py-1.5 rounded-lg bg-rose-500/15 text-rose-600 text-xs font-bold">
+              ×
+            </button>
+          </div>
+        </div>
+      `).join("");
+
+      flList.querySelectorAll(".js-adm-toggle-fl").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const f = STATE.flowers.find(x => x.id === btn.getAttribute("data-toggle-fl"));
+          if (f) {
+            f.available = !f.available;
+            Store.save();
+            renderAdminLists();
+            renderFlowers();
+            showToast("Disponibilidad actualizada");
+          }
+        });
+      });
+
+      flList.querySelectorAll(".js-adm-del-fl").forEach(btn => {
+        btn.addEventListener("click", () => {
+          STATE.flowers = STATE.flowers.filter(x => x.id !== btn.getAttribute("data-del-fl"));
+          Store.save();
+          renderAdminLists();
+          renderFlowers();
+          showToast("Flor eliminada");
+        });
+      });
+
+      // 2. Editor de Horarios Semanales
+      const daysBox = document.getElementById("admin-days-editor");
+      daysBox.innerHTML = [1, 2, 3, 4, 5, 6, 0].map(idx => {
+        const d = STATE.schedule[idx];
+        return `
+          <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl surface-card border border-stone-200 dark:border-stone-700 text-xs">
+            <label class="flex items-center gap-2 font-bold min-w-[100px]">
+              <input type="checkbox" data-day-active="${idx}" ${d.active ? "checked" : ""} class="js-adm-day-active" />
+              <span>${d.day}</span>
+            </label>
+            <div class="flex items-center gap-1.5">
+              <input type="time" data-day-open="${idx}" value="${d.open}" class="js-adm-day-open border border-stone-300 dark:border-stone-600 rounded-lg px-2 py-1" />
+              <span>a</span>
+              <input type="time" data-day-close="${idx}" value="${d.close}" class="js-adm-day-close border border-stone-300 dark:border-stone-600 rounded-lg px-2 py-1" />
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // 3. Lista Galería Admin
+      const galList = document.getElementById("admin-gallery-list");
+      galList.innerHTML = STATE.gallery.map(g => `
+        <div class="p-3 rounded-2xl bg-stone-50 dark:bg-stone-800/70 border border-stone-200 dark:border-stone-700 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="${g.img}" alt="${g.title}" class="w-11 h-11 rounded-xl object-cover shrink-0" />
+            <div class="min-w-0">
+              <p class="font-bold text-xs sm:text-sm truncate">${g.title}</p>
+              <p class="text-[11px] text-stone-500">${g.category}</p>
+            </div>
+          </div>
+          <button type="button" data-del-gal="${g.id}"
+                  class="js-adm-del-gal px-3 py-1.5 rounded-lg bg-rose-500/15 text-rose-600 text-xs font-bold shrink-0">
+            Eliminar
+          </button>
+        </div>
+      `).join("");
+
+      galList.querySelectorAll(".js-adm-del-gal").forEach(btn => {
+        btn.addEventListener("click", () => {
+          STATE.gallery = STATE.gallery.filter(x => x.id !== btn.getAttribute("data-del-gal"));
+          Store.save();
+          renderAdminLists();
+          renderGallery();
+          showToast("Trabajo eliminado de galería");
+        });
+      });
+    }
+
+    function openModal(el) {
+      el.classList.remove("hidden");
+      document.body.classList.add("modal-open");
+    }
+
+    function closeModal(el) {
+      el.classList.add("hidden");
+      document.body.classList.remove("modal-open");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      Store.load();
+      applyBrandAndStatus();
+      renderFlowers();
+      syncSelectedFlowerChips();
+      renderBouquetStyles();
+      refreshWhatsAppPreview();
+      renderGallery();
+      renderReviews();
+      renderWeeklySchedule();
+
+      // Modo Oscuro / Claro
+      document.getElementById("theme-toggle-btn").addEventListener("click", () => {
+        const isDark = document.documentElement.classList.toggle("dark");
+        document.getElementById("icon-moon").style.display = isDark ? "none" : "block";
+        document.getElementById("icon-sun").style.display = isDark ? "block" : "none";
+      });
+
+      // Filtros de Flores
+      document.querySelectorAll(".js-flower-filter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          STATE.flowerFilter = btn.getAttribute("data-flower-filter");
+          document.querySelectorAll(".js-flower-filter-btn").forEach(b => {
+            const active = b === btn;
+            b.className = active
+              ? "js-flower-filter-btn px-4 py-2.5 rounded-xl text-xs font-extrabold shrink-0 text-white"
+              : "js-flower-filter-btn surface-card px-4 py-2.5 rounded-xl text-xs font-bold shrink-0 border border-stone-200 dark:border-stone-700";
+            b.style.backgroundColor = active ? "var(--color-primario)" : "";
+          });
+          renderFlowers();
+        });
+      });
+
+      document.getElementById("flower-search-input").addEventListener("input", e => {
+        STATE.flowerSearch = e.target.value;
+        renderFlowers();
+      });
+
+      // Listeners en vivo del Cotizador
+      ["q-estilo", "q-ocasion", "q-presupuesto", "q-envoltura", "q-modalidad", "q-fecha", "q-tarjeta"].forEach(id => {
+        const el = document.getElementById(id);
+        el.addEventListener("input", refreshWhatsAppPreview);
+        el.addEventListener("change", refreshWhatsAppPreview);
+      });
+
+      document.getElementById("clear-quote-ref-btn").addEventListener("click", () => {
+        STATE.quoteRefDesign = "";
+        document.getElementById("quote-ref-banner").classList.add("hidden");
+        refreshWhatsAppPreview();
+      });
+
+      document.getElementById("copy-quote-btn").addEventListener("click", () => {
+        copyToClipboard(buildQuoteWhatsAppMessage());
+      });
+
+      document.getElementById("quote-form").addEventListener("submit", e => {
+        e.preventDefault();
+        const url = `https://wa.me/${STATE.whatsapp}?text=${encodeURIComponent(buildQuoteWhatsAppMessage())}`;
+        window.open(url, "_blank", "noopener");
+      });
+
+      // Filtros Galería y Lightbox
+      document.querySelectorAll(".js-gal-filter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          STATE.galleryFilter = btn.getAttribute("data-gal-cat");
+          document.querySelectorAll(".js-gal-filter-btn").forEach(b => {
+            const active = b === btn;
+            b.className = active
+              ? "js-gal-filter-btn px-4 py-2 rounded-xl text-xs font-extrabold shrink-0 text-white"
+              : "js-gal-filter-btn surface-card px-4 py-2 rounded-xl text-xs font-bold shrink-0 border border-stone-200 dark:border-stone-700";
+            b.style.backgroundColor = active ? "var(--color-primario)" : "";
+          });
+          renderGallery();
+        });
+      });
+
+      const lightbox = document.getElementById("gallery-lightbox");
+      document.getElementById("close-lb-btn").addEventListener("click", () => closeModal(lightbox));
+      document.getElementById("lb-quote-similar-btn").addEventListener("click", e => {
+        const title = e.currentTarget.getAttribute("data-ref-title");
+        STATE.quoteRefDesign = title;
+        document.getElementById("quote-ref-text").textContent = `Referencia: ${title}`;
+        document.getElementById("quote-ref-banner").classList.remove("hidden");
+        closeModal(lightbox);
+        refreshWhatsAppPreview();
+        document.getElementById("cotizador").scrollIntoView({ behavior: "smooth" });
+        showToast("Diseño cargado en el cotizador");
+      });
+
+      // Publicar Reseña en vivo
+      document.getElementById("review-form").addEventListener("submit", e => {
+        e.preventDefault();
+        STATE.reviews.unshift({
+          name: document.getElementById("rev-name").value.trim(),
+          occasion: document.getElementById("rev-occasion").value.trim(),
+          stars: Number(document.getElementById("rev-stars").value),
+          comment: document.getElementById("rev-comment").value.trim()
+        });
+        Store.save();
+        renderReviews();
+        e.target.reset();
+        showToast("¡Gracias! Tu reseña ha sido publicada");
+      });
+
+      // Modal PIN y Panel Admin
+      const pinModal = document.getElementById("pin-modal");
+      const adminModal = document.getElementById("admin-modal");
+      const pinInput = document.getElementById("pin-input");
+      const pinError = document.getElementById("pin-error");
+
+      document.getElementById("open-admin-btn").addEventListener("click", () => {
+        pinInput.value = "";
+        pinError.classList.add("hidden");
+        openModal(pinModal);
+        setTimeout(() => pinInput.focus(), 100);
+      });
+
+      document.getElementById("close-pin-btn").addEventListener("click", () => closeModal(pinModal));
+
+      document.getElementById("pin-form").addEventListener("submit", e => {
+        e.preventDefault();
+        if (pinInput.value.trim() === CONFIG_FLORERIA.pinAdmin) {
+          closeModal(pinModal);
+          document.getElementById("adm-force-status").value = STATE.forceStatus;
+          document.getElementById("adm-whatsapp").value = STATE.whatsapp;
+          document.getElementById("adm-direccion").value = STATE.direccion;
+          document.getElementById("adm-firebase-url").value = STATE.firebaseUrl;
+          renderAdminLists();
+          openModal(adminModal);
+        } else {
+          pinError.classList.remove("hidden");
+        }
+      });
+
+      document.getElementById("close-admin-btn").addEventListener("click", () => closeModal(adminModal));
+
+      // Pestañas Admin
+      document.querySelectorAll(".js-admin-tab").forEach(tab => {
+        tab.addEventListener("click", () => {
+          const targetId = tab.getAttribute("data-admin-tab");
+          document.querySelectorAll(".js-admin-tab").forEach(t => {
+            const active = t === tab;
+            t.className = active
+              ? "js-admin-tab px-3.5 py-2 rounded-xl text-white shrink-0"
+              : "js-admin-tab surface-card px-3.5 py-2 rounded-xl border border-stone-200 dark:border-stone-700 shrink-0";
+            t.style.backgroundColor = active ? "var(--color-primario)" : "";
+          });
+          document.querySelectorAll(".js-admin-panel").forEach(panel => {
+            panel.classList.toggle("hidden", panel.id !== targetId);
+          });
+        });
+      });
+
+      // Agregar Flor en Admin
+      document.getElementById("admin-add-flower-form").addEventListener("submit", e => {
+        e.preventDefault();
+        const customImg = document.getElementById("adm-fl-img").value.trim();
+        STATE.flowers.unshift({
+          id: "fl-" + Date.now(),
+          name: document.getElementById("adm-fl-name").value.trim(),
+          category: document.getElementById("adm-fl-cat").value,
+          available: true,
+          desc: document.getElementById("adm-fl-desc").value.trim(),
+          img: customImg || "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80"
+        });
+        Store.save();
+        renderAdminLists();
+        renderFlowers();
+        e.target.reset();
+        showToast("Nueva flor agregada al catálogo");
+      });
+
+      // Guardar Horarios y Contacto en Admin
+      document.getElementById("save-schedule-contact-btn").addEventListener("click", () => {
+        STATE.forceStatus = document.getElementById("adm-force-status").value;
+        STATE.whatsapp = document.getElementById("adm-whatsapp").value.trim() || CONFIG_FLORERIA.whatsapp;
+        STATE.direccion = document.getElementById("adm-direccion").value.trim() || CONFIG_FLORERIA.direccion;
+
+        document.querySelectorAll(".js-adm-day-active").forEach(chk => {
+          const idx = Number(chk.getAttribute("data-day-active"));
+          STATE.schedule[idx].active = chk.checked;
+        });
+        document.querySelectorAll(".js-adm-day-open").forEach(inp => {
+          const idx = Number(inp.getAttribute("data-day-open"));
+          STATE.schedule[idx].open = inp.value;
+        });
+        document.querySelectorAll(".js-adm-day-close").forEach(inp => {
+          const idx = Number(inp.getAttribute("data-day-close"));
+          STATE.schedule[idx].close = inp.value;
+        });
+
+        Store.save();
+        applyBrandAndStatus();
+        renderWeeklySchedule();
+        refreshWhatsAppPreview();
+        showToast("Horarios y contacto actualizados");
+      });
+
+      // Agregar Trabajo a Galería en Admin
+      document.getElementById("admin-add-gallery-form").addEventListener("submit", e => {
+        e.preventDefault();
+        STATE.gallery.unshift({
+          id: "gal-" + Date.now(),
+          title: document.getElementById("adm-gal-title").value.trim(),
+          category: document.getElementById("adm-gal-cat").value,
+          img: document.getElementById("adm-gal-img").value.trim(),
+          desc: document.getElementById("adm-gal-desc").value.trim()
+        });
+        Store.save();
+        renderAdminLists();
+        renderGallery();
+        e.target.reset();
+        showToast("Trabajo publicado en la galería");
+      });
+
+      // Guardar Firebase URL / Restablecer Demo
+      document.getElementById("save-firebase-btn").addEventListener("click", () => {
+        STATE.firebaseUrl = document.getElementById("adm-firebase-url").value.trim();
+        Store.save();
+        showToast(STATE.firebaseUrl ? "Firebase URL conectada" : "Modo localStorage activo");
+      });
+
+      document.getElementById("reset-all-demo-btn").addEventListener("click", () => {
+        localStorage.removeItem(STORAGE_KEY);
+        STATE.flowers = [...DEFAULT_FLOWERS];
+        STATE.gallery = [...DEFAULT_GALLERY];
+        STATE.reviews = [...DEFAULT_REVIEWS];
+        STATE.schedule = JSON.parse(JSON.stringify(DEFAULT_SCHEDULE));
+        STATE.forceStatus = "auto";
+        STATE.whatsapp = CONFIG_FLORERIA.whatsapp;
+        STATE.direccion = CONFIG_FLORERIA.direccion;
+        applyBrandAndStatus();
+        renderFlowers();
+        renderGallery();
+        renderReviews();
+        renderWeeklySchedule();
+        renderAdminLists();
+        showToast("Datos demo restablecidos");
+      });
+    });
+  </script>
+</body>
+</html>
